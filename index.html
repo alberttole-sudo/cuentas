@@ -1377,7 +1377,7 @@ function renderMonth(){
   h += breakdown(list,false,prev) || '<div class="empty"><b>Sin gastos este mes</b>Cuando apuntes gastos verás aquí en qué se va el dinero.</div>';
   const ups = state.fixed.filter(f => f.start <= m && !(f.gen||[]).includes(m)).map(f => ({f, date: m+"-"+pad(Math.min(f.day,lastDayOf(m)))})).filter(x => x.date > td).sort((p,q)=>p.date.localeCompare(q.date));
   if (ups.length) h += '<div class="section-t"><span>Fijos por llegar</span><small>'+money0(ups.filter(x=>x.f.type==="g").reduce((s,x)=>s+x.f.amount,0))+' en gastos</small></div><div class="panel upcoming">'
-    + ups.map(x => { const c = catOf(x.f.cat); return '<div class="up" style="--cat:'+c.color+'"><span class="dot"></span><span class="d">'+shortDate(x.date)+'</span><span class="n">'+esc(x.f.note||c.name)+'</span><span class="a'+(x.f.type==="i"?' in':'')+'">'+(x.f.type==="i"?'+':'−')+money(x.f.amount)+'</span></div>'; }).join("") + '</div>';
+    + ups.map(x => { const c = catOf(x.f.cat); return '<div class="up" style="--cat:'+c.color+'"><span class="dot"></span><span class="d">'+shortDate(x.date)+'</span><span class="n">'+esc(x.f.note||subOf(x.f.cat,x.f.sub)||c.name)+'</span><span class="a'+(x.f.type==="i"?' in':'')+'">'+(x.f.type==="i"?'+':'−')+money(x.f.amount)+'</span></div>'; }).join("") + '</div>';
   h += goalsPanel();
   const data = []; for (let k=5;k>=0;k--){ const mm = addMonths(m,-k), [x1,x2] = monthRange(mm), tt = totals(inRange(x1,x2)); data.push({label:MES_C[+mm.slice(5)-1], i:tt.i/100, g:tt.g/100, hl:mm===m}); }
   h += '<div class="section-t"><span>Últimos 6 meses</span></div><div class="panel">'+pairChart(data,"Ingresos y gastos de los últimos seis meses")+'</div>';
